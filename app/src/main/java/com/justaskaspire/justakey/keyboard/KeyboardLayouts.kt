@@ -51,18 +51,23 @@ object KeyboardLayouts {
     ): List<List<KeyboardKey>> {
         if (mode == EditorKeyboardMode.NUMBER || mode == EditorKeyboardMode.DECIMAL) {
             val decimal = mode == EditorKeyboardMode.DECIMAL
-            return listOf(
-                row("1 2 3"),
-                row("4 5 6"),
-                row("7 8 9"),
+            val bottom = if (decimal) {
                 listOf(
-                    key(if (decimal) "-" else "−", if (decimal) "-" else "−", weight = 1f),
+                    key("-", "-", weight = 1f),
                     key("0", "0", weight = 1f),
-                    if (decimal) key(".", ".", weight = 1f) else special("⌫", KeyAction.BACKSPACE, 1f),
+                    key(".", ".", weight = 1f),
                     special("⌫", KeyAction.BACKSPACE, 1f),
                     special("↵", KeyAction.ENTER, 1f)
                 )
-            )
+            } else {
+                listOf(
+                    key("−", "−", weight = 1.2f),
+                    key("0", "0", weight = 1.2f),
+                    special("⌫", KeyAction.BACKSPACE, 1.2f),
+                    special("↵", KeyAction.ENTER, 1.2f)
+                )
+            }
+            return listOf(row("1 2 3"), row("4 5 6"), row("7 8 9"), bottom)
         }
         if (mode == EditorKeyboardMode.PHONE) {
             return listOf(
