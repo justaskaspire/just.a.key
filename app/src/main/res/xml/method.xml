@@ -16,7 +16,12 @@
         android:imeSubtypeLocale="tg_TJ"
         android:imeSubtypeMode="keyboard" />
     <subtype
-        android:label="@string/language_uzbek"
+        android:label="@string/language_uzbek_latin"
         android:imeSubtypeLocale="uz_UZ"
+        android:imeSubtypeMode="keyboard"
+        android:isAsciiCapable="true" />
+    <subtype
+        android:label="@string/language_uzbek_cyrillic"
+        android:imeSubtypeLocale="uz_Cyrl_UZ"
         android:imeSubtypeMode="keyboard" />
 </input-method>
