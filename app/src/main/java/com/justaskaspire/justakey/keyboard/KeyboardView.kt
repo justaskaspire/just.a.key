@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.MotionEvent
 import android.view.View
+import android.view.WindowInsets
 import android.view.inputmethod.EditorInfo
 import android.text.InputType
 import kotlin.math.max
@@ -45,6 +46,7 @@ class KeyboardView(context: Context) : View(context) {
     private var downX = 0f
     private var lastCursorX = 0f
     private var repeatBackspace = false
+    private var navigationInsetBottom = 0
 
     private val handler = Handler(Looper.getMainLooper())
     private val density = resources.displayMetrics.density
@@ -95,11 +97,34 @@ class KeyboardView(context: Context) : View(context) {
         }
     }
 
+    init {
+        // Keep the gesture/navigation area clear instead of drawing keycaps beneath it.
+        setOnApplyWindowInsetsListener { view, insets ->
+            val bottom = if (android.os.Build.VERSION.SDK_INT >= 30) {
+                insets.getInsets(WindowInsets.Type.navigationBars()).bottom
+            } else {
+                @Suppress("DEPRECATION")
+                insets.systemWindowInsetBottom
+            }
+            if (navigationInsetBottom != bottom) {
+                navigationInsetBottom = bottom
+                view.requestLayout()
+                view.invalidate()
+            }
+            insets
+        }
+        isFocusable = false
+        isClickable = true
+    }
+
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val desiredHeight = (286 * density).toInt()
+        val desiredHeight = (306 * density).toInt()
         val width = MeasureSpec.getSize(widthMeasureSpec)
         setMeasuredDimension(width, resolveSize(desiredHeight, heightMeasureSpec))
     }
+
+    private fun keyboardBottom(): Float =
+        (height - navigationInsetBottom).coerceAtLeast(0).toFloat()
 
     fun setEditorInfo(info: EditorInfo?) {
         if (info == null) {
@@ -160,20 +185,20 @@ class KeyboardView(context: Context) : View(context) {
     private fun currentRows(): List<List<KeyboardKey>> =
         KeyboardLayouts.rows(language, shifted || capsLock, symbolPage, editorMode, multiline)
 
-    private fun toolbarHeight() = 34f * density
+    private fun toolbarHeight() = 40f * density
 
     private fun buildKeys(): List<PositionedKey> {
         val result = mutableListOf<PositionedKey>()
         val rows = currentRows()
         if (rows.isEmpty()) return result
         val top = toolbarHeight()
-        val rowHeight = (height - top) / rows.size.toFloat()
+        val rowHeight = (keyboardBottom() - top) / rows.size.toFloat()
         val gap = 3f * density
 
         rows.forEachIndexed { rowIndex, row ->
             val sideInset = when (rowIndex) {
-                1 -> width * 0.035f
-                2 -> width * 0.005f
+                2 -> width * 0.035f
+                3 -> width * 0.005f
                 else -> 0f
             }
             val available = width - sideInset * 2
@@ -197,13 +222,16 @@ class KeyboardView(context: Context) : View(context) {
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), backgroundPaint)
+        val contentBottom = keyboardBottom()
+        canvas.drawRect(0f, 0f, width.toFloat(), contentBottom, backgroundPaint)
         canvas.drawRect(0f, 0f, width.toFloat(), toolbarHeight(), toolbarPaint)
         val toolbarY = toolbarHeight() / 2f - (toolbarTextPaint.ascent() + toolbarTextPaint.descent()) / 2f
         toolbarTextPaint.textAlign = Paint.Align.LEFT
-        canvas.drawText(language.label, 12f * density, toolbarY, toolbarTextPaint)
+        canvas.drawText("▦", 14f * density, toolbarY, toolbarTextPaint)
+        toolbarTextPaint.textAlign = Paint.Align.CENTER
+        canvas.drawText(language.label, width * 0.5f, toolbarY, toolbarTextPaint)
         toolbarTextPaint.textAlign = Paint.Align.RIGHT
-        canvas.drawText("just.a.key", width - 12f * density, toolbarY, toolbarTextPaint)
+        canvas.drawText("⋮", width - 14f * density, toolbarY, toolbarTextPaint)
 
         buildKeys().forEach { positioned ->
             val isPressed = activeKey?.key == positioned.key && !popupVisible
