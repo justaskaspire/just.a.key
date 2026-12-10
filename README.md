@@ -2,32 +2,46 @@
 
 **Your keyboard. Your habits. Your intelligence.**
 
-just.a.key is an independent, local-first Android keyboard project. Its first milestone is a reliable native keyboard foundation; prediction, learning, multilingual intelligence and optional AI will be added in measured stages.
+just.a.key is an independent, local-first Android keyboard. The current milestone focuses on a reliable native input-method foundation and multilingual key entry.
+
+## Current foundation
+
+- Native Android `InputMethodService`.
+- Responsive custom keyboard view with separate toolbar and key rows.
+- English QWERTY, Russian Cyrillic, Tajik Cyrillic, Uzbek Latin and Uzbek Cyrillic layouts.
+- Internal language switching and Android input-method subtype declarations.
+- Number, decimal and telephone input layouts.
+- Email- and URL-aware bottom-row shortcuts.
+- Primary and secondary symbol pages.
+- Shift, Caps Lock, backspace repeat, long-press character alternatives and spacebar cursor movement.
+- Editor action handling for explicit Search/Go/Send/Next/Done-style actions, and newline support in multiline fields.
+- Context-sensitive layout selection using Android `EditorInfo`.
+- Unicode-aware deletion using Android ICU character boundaries.
+- GitHub Actions debug APK build.
 
 ## Product principles
-- Fast ordinary typing must never depend on a network connection.
+
+- Ordinary typing must work without a network connection.
 - Personal learning data stays on-device by default.
-- Learning is user-controlled: automatic learning can be paused, reviewed and cleared.
-- Advanced online AI is optional and requires an explicit user action.
-- Existing projects may be studied as references; just.a.key has its own architecture and implementation.
+- Learning will be user-controlled: it can be paused, reviewed and cleared.
+- Password fields and fields that prohibit personalized learning must never contribute to personalization.
+- Optional online AI will require an explicit user action.
+- just.a.key has its own implementation and architecture.
 
-## V0.1 foundation
-- Native Android Input Method Service.
-- Basic QWERTY keyboard with shift, backspace, space and enter.
-- Language-switch key using Android's IME switching mechanism.
-- Simple setup screen with shortcuts to Android keyboard settings.
-- GitHub Actions debug build.
+## Planned language intelligence
 
-## Planned languages
-English, Russian, Tajik and Uzbek. Layout availability and language intelligence (dictionary, prediction, autocorrection and speech recognition) are separate capabilities and will be validated individually.
+Character entry and language intelligence are separate capabilities. Dictionaries, next-word prediction, autocorrection, glide typing, voice input and handwriting are not yet implemented.
 
 ## Build
+
 Open the project in Android Studio, or use the included GitHub Actions workflow to build a debug APK.
 
 Requirements: JDK 17, Android SDK platform 36, Gradle 8.13.
 
 ## Privacy
-The V0.1 keyboard does not send typed text to a server. Personal learning is not part of this initial foundation. Before adding learning or AI features, their field restrictions, consent flow and data handling will be implemented and tested.
+
+The current keyboard does not send typed text to a server and does not implement a learning engine. Future learning and AI features must include field restrictions, user controls and documented data handling before release.
 
 ## Status
-Early development — not ready for daily use yet.
+
+Early development. The new keyboard foundation requires installation and real-device testing before it should be used as a daily keyboard.
