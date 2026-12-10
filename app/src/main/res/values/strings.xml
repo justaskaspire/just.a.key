@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">just.a.key</string>
+    <string name="language_english">English</string>
+    <string name="language_russian">Russian</string>
+    <string name="language_tajik">Tajik</string>
+    <string name="language_uzbek">Uzbek</string>
+</resources>
