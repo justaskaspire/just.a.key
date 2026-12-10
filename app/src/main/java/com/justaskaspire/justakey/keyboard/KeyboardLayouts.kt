@@ -110,7 +110,8 @@ object KeyboardLayouts {
                 special(if (multiline) "↵" else "↵", KeyAction.ENTER, 1.45f)
             )
         }
-        return listOf(first, second, third, bottom)
+        val numberRow = row("1 2 3 4 5 6 7 8 9 0")
+        return listOf(numberRow, first, second, third, bottom)
     }
 
     private fun symbolRows(page: Int, multiline: Boolean): List<List<KeyboardKey>> {
