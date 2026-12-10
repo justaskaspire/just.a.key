@@ -36,7 +36,8 @@ data class KeyboardKey(
     val output: String = label,
     val action: KeyAction = KeyAction.CHARACTER,
     val weight: Float = 1f,
-    val alternatives: List<String> = emptyList()
+    val alternatives: List<String> = emptyList(),
+    val hint: String? = null
 )
 
 enum class EditorKeyboardMode { TEXT, EMAIL, URL, NUMBER, PHONE, DECIMAL }
@@ -78,9 +79,9 @@ object KeyboardLayouts {
         if (symbolPage > 0) return symbolRows(symbolPage, multiline)
 
         val letters = letterRows(language)
-        val first = letters[0].map { characterKey(it, shifted) }
-        val second = letters[1].map { characterKey(it, shifted) }
-        val thirdLetters = letters[2].map { characterKey(it, shifted) }
+        val first = letters[0].map { characterKey(it, shifted, language) }
+        val second = letters[1].map { characterKey(it, shifted, language) }
+        val thirdLetters = letters[2].map { characterKey(it, shifted, language) }
         val third = listOf(special("⇧", KeyAction.SHIFT, 1.45f)) +
             thirdLetters + listOf(special("⌫", KeyAction.BACKSPACE, 1.45f))
 
@@ -164,7 +165,7 @@ object KeyboardLayouts {
         )
     }
 
-    private fun characterKey(value: String, shifted: Boolean): KeyboardKey {
+    private fun characterKey(value: String, shifted: Boolean, language: KeyboardLanguage): KeyboardKey {
         val output = if (shifted) value.uppercase() else value
         val alternatives = when (value.lowercase()) {
             "a" -> listOf("á", "à", "â", "ä", "ã", "å")
@@ -178,7 +179,17 @@ object KeyboardLayouts {
             "g" -> listOf("gʻ", "ğ", "ġ")
             else -> emptyList()
         }.map { if (shifted) it.uppercase() else it }
-        return key(output, output, alternatives = alternatives)
+        val hint = if (language == KeyboardLanguage.ENGLISH || language == KeyboardLanguage.UZBEK_LATIN) {
+            mapOf(
+                "q" to "%", "w" to "\\", "e" to "|", "r" to "=", "t" to "[",
+                "y" to "]", "u" to "<", "i" to ">", "o" to "{", "p" to "}",
+                "a" to "@", "s" to "#", "d" to "$", "f" to "-", "g" to "&",
+                "h" to "_", "j" to "+", "k" to "(", "l" to ")",
+                "z" to "*", "x" to "\"", "c" to "'", "v" to ":", "b" to ";",
+                "n" to "!", "m" to "?"
+            )[value.lowercase()]
+        } else null
+        return key(output, output, alternatives = alternatives, hint = hint)
     }
 
     private fun row(value: String): List<KeyboardKey> = value.split(" ").map { key(it) }
@@ -186,8 +197,9 @@ object KeyboardLayouts {
         label: String,
         output: String = label,
         weight: Float = 1f,
-        alternatives: List<String> = emptyList()
-    ) = KeyboardKey(label, output, KeyAction.CHARACTER, weight, alternatives)
+        alternatives: List<String> = emptyList(),
+        hint: String? = null
+    ) = KeyboardKey(label, output, KeyAction.CHARACTER, weight, alternatives, hint)
 
     private fun special(label: String, action: KeyAction, weight: Float = 1f) =
         KeyboardKey(label, "", action, weight)
