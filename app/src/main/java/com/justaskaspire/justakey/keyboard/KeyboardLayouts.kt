@@ -58,7 +58,7 @@ object KeyboardLayouts {
                 listOf(
                     key(if (decimal) "-" else "−", if (decimal) "-" else "−", weight = 1.2f),
                     key("0", "0", weight = 1.2f),
-                    key(if (decimal) "." else "⌫", if (decimal) "." else "", if (decimal) KeyAction.CHARACTER else KeyAction.BACKSPACE, 1.2f),
+                    if (decimal) key(".", ".", weight = 1.2f) else special("⌫", KeyAction.BACKSPACE, 1.2f),
                     special("↵", KeyAction.ENTER, 1.2f)
                 )
             )
