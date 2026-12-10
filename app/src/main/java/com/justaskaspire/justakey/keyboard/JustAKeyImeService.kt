@@ -7,11 +7,25 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputMethodSubtype
 import android.text.InputType
+import android.graphics.Color
+import android.os.Build
 import android.icu.text.BreakIterator
 
 class JustAKeyImeService : InputMethodService(), KeyboardView.KeyboardActionListener {
 
     private var keyboardView: KeyboardView? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        // Match the keyboard surface while leaving the system-owned navigation bar visible.
+        window?.navigationBarColor = Color.rgb(233, 237, 243)
+        if (Build.VERSION.SDK_INT >= 29) {
+            window?.isNavigationBarContrastEnforced = false
+        }
+        if (Build.VERSION.SDK_INT >= 28) {
+            window?.navigationBarDividerColor = Color.rgb(233, 237, 243)
+        }
+    }
 
     override fun onCreateInputView(): View {
         return KeyboardView(this).also { view ->
