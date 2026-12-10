@@ -56,10 +56,11 @@ object KeyboardLayouts {
                 row("4 5 6"),
                 row("7 8 9"),
                 listOf(
-                    key(if (decimal) "-" else "−", if (decimal) "-" else "−", weight = 1.2f),
-                    key("0", "0", weight = 1.2f),
-                    if (decimal) key(".", ".", weight = 1.2f) else special("⌫", KeyAction.BACKSPACE, 1.2f),
-                    special("↵", KeyAction.ENTER, 1.2f)
+                    key(if (decimal) "-" else "−", if (decimal) "-" else "−", weight = 1f),
+                    key("0", "0", weight = 1f),
+                    if (decimal) key(".", ".", weight = 1f) else special("⌫", KeyAction.BACKSPACE, 1f),
+                    special("⌫", KeyAction.BACKSPACE, 1f),
+                    special("↵", KeyAction.ENTER, 1f)
                 )
             )
         }
@@ -163,12 +164,12 @@ object KeyboardLayouts {
             "a" -> listOf("á", "à", "â", "ä", "ã", "å")
             "e" -> listOf("é", "è", "ê", "ë")
             "i" -> listOf("í", "ì", "î", "ï")
-            "o" -> listOf("ó", "ò", "ô", "ö", "õ")
+            "o" -> listOf("oʻ", "ó", "ò", "ô", "ö", "õ")
             "u" -> listOf("ú", "ù", "û", "ü")
             "s" -> listOf("ß", "š")
             "c" -> listOf("ç", "č")
             "n" -> listOf("ñ", "ń")
-            "g" -> listOf("ğ", "ġ")
+            "g" -> listOf("gʻ", "ğ", "ġ")
             else -> emptyList()
         }.map { if (shifted) it.uppercase() else it }
         return key(output, output, alternatives = alternatives)
