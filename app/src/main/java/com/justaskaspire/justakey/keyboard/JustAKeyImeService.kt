@@ -18,12 +18,12 @@ class JustAKeyImeService : InputMethodService(), KeyboardView.KeyboardActionList
     override fun onCreate() {
         super.onCreate()
         // Match the keyboard surface while leaving the system-owned navigation bar visible.
-        window?.navigationBarColor = Color.rgb(233, 237, 243)
+        window?.window?.navigationBarColor = Color.rgb(233, 237, 243)
         if (Build.VERSION.SDK_INT >= 29) {
-            window?.isNavigationBarContrastEnforced = false
+            window?.window?.isNavigationBarContrastEnforced = false
         }
         if (Build.VERSION.SDK_INT >= 28) {
-            window?.navigationBarDividerColor = Color.rgb(233, 237, 243)
+            window?.window?.navigationBarDividerColor = Color.rgb(233, 237, 243)
         }
     }
 
