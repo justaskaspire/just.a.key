@@ -65,6 +65,11 @@ class KeyboardView(context: Context) : View(context) {
         color = 0xFF4C5667.toInt()
         textSize = 12f * resources.displayMetrics.scaledDensity
     }
+    private val hintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = 0xFF687384.toInt()
+        textAlign = Paint.Align.RIGHT
+        textSize = 9f * resources.displayMetrics.scaledDensity
+    }
     private val popupTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = 0xFFFFFFFF.toInt()
         textAlign = Paint.Align.CENTER
@@ -253,6 +258,15 @@ class KeyboardView(context: Context) : View(context) {
             }
             val baseline = positioned.bounds.centerY() - (textPaint.ascent() + textPaint.descent()) / 2f
             canvas.drawText(label, positioned.bounds.centerX(), baseline, textPaint)
+            positioned.key.hint?.let { hint ->
+                hintPaint.textSize = 9f * resources.displayMetrics.scaledDensity
+                canvas.drawText(
+                    hint,
+                    positioned.bounds.right - 4f * density,
+                    positioned.bounds.top + 11f * density,
+                    hintPaint
+                )
+            }
         }
         if (popupVisible) drawPopup(canvas)
     }
