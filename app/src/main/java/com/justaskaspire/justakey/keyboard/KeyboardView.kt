@@ -355,8 +355,14 @@ class KeyboardView(context: Context) : View(context) {
                 }
             }
             KeyAction.SHIFT -> {
-                if (shifted) capsLock = !capsLock else capsLock = false
-                shifted = !shifted
+                when {
+                    capsLock -> {
+                        capsLock = false
+                        shifted = false
+                    }
+                    shifted -> capsLock = true
+                    else -> shifted = true
+                }
                 actionListener?.onShiftChanged(shifted || capsLock)
             }
             KeyAction.BACKSPACE -> actionListener?.onBackspace()
